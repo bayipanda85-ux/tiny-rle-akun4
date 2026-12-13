@@ -1,1 +1,1 @@
-f=require('fs'),p='/input/',i=f.readdirSync(p)[0],f.writeFileSync('/output/'+i.slice(0,-2)+'out',(''+f.readFileSync(p+i)).match(/[A-Z]+/g).map(x=>x.replace(/(.)\1*/g,m=>m.length+m[0])).join`\n`)
+f=require('fs'),[i]=f.globSync('/input/*'),f.writeFileSync(`/output/${i.slice(7,-2)}out`,`${f.readFileSync(i)}`.replace(/\d+\n|(\w)\1*/g,(m,c)=>c?m.length+c:''))
